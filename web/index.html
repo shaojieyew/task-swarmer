@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="Agents execute. You decide. A local task board for agent-assisted coding.">
+  <title>Task Swarmer</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M5 4h14l3 11v5H2v-5L5 4Z"/><path d="M2 15h6l2 2h4l2-2h6"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/></symbol>
+    <symbol id="i-office" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5 10v10h14V10M9 20v-6h6v6"/><path d="M17 7V4h2v5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9m-9 4h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h3m5 0h8M13 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0ZM7 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 8 4 4-4 4m6 0h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M19 4H5v14h5l3 3v-3h6zM8 8h8m-8 4h6"/></symbol>
+    <symbol id="i-subtask" viewBox="0 0 24 24"><path d="M5 5v10h13m-4-4 4 4-4 4M5 5h10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-todo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" stroke-dasharray="2 3"/></symbol>
+    <symbol id="i-progress" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5a7 7 0 0 1 0 14z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="m12 4 8 8-8 8-8-8z"/><path d="M12 9v4m0 2v.1"/></symbol>
+    <symbol id="i-blocked" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M9 12h6"/></symbol>
+    <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-todo-solid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="2.4" style="stroke:var(--card)" stroke-width="2"/></symbol>
+    <symbol id="i-progress-solid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor" stroke="none"/><path d="M12 4a8 8 0 0 1 0 16z" style="fill:var(--card);stroke:none"/></symbol>
+    <symbol id="i-review-solid" viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9z" fill="currentColor" stroke="none"/><path d="M12 8.5V13m0 2.6v.1" style="stroke:var(--card)" stroke-width="2"/></symbol>
+    <symbol id="i-blocked-solid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor" stroke="none"/><path d="M8.5 12h7" style="stroke:var(--card)" stroke-width="2"/></symbol>
+    <symbol id="i-done-solid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor" stroke="none"/><path d="m8.3 12.2 2.6 2.6 4.8-5.6" style="stroke:var(--card)" stroke-width="2"/></symbol>
+    <symbol id="mascot" viewBox="0 0 68 52"><path fill="currentColor" d="M9 2h50v19h8v10h-8v19h-7V39h-6v11h-6V39H28v11h-6V39h-6v11H9V31H1V21h8z"/><path fill="var(--bot-eye, #252420)" d="M19 12h4v10h-4zm26 0h4v10h-4z"/></symbol>
+  </svg>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <div class="shell" id="shell">
+    <div class="sidebar-scrim" id="sidebar-scrim" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Workspace">
+      <div class="sidebar-head">
+        <a class="brand" href="#inbox" aria-label="Task Swarmer home">
+          <span class="brand-mark"><svg aria-hidden="true"><use href="#mascot"/></svg></span>
+          <span>Task Swarmer<small><span>Agents execute.</span> <span>You decide.</span></small></span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" id="sidebar-close" aria-label="Close navigation"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="sidebar-body">
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav" aria-label="Views">
+          <a class="nav-item" data-view="inbox" href="#inbox" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg><span>Decision inbox</span><span id="nav-review-count" class="nav-count" hidden></span></a>
+          <a class="nav-item" data-view="board" href="#board"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg><span>Task board</span></a>
+          <a class="nav-item" data-view="office" href="#office"><svg class="icon" aria-hidden="true"><use href="#i-office"/></svg><span>Swarmer Office</span></a>
+          <a class="nav-item" data-view="archive" href="#archive"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Archive</span></a>
+          <a class="nav-item" data-view="guide" href="#guide"><svg class="icon" aria-hidden="true"><use href="#i-guide"/></svg><span>Guide</span></a>
+          <a class="nav-item" data-view="settings" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+        </nav>
+        <p class="nav-label tools-label">QUICK ACTIONS</p>
+        <button type="button" class="nav-item sidebar-search" data-search><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Search context</span><kbd>/</kbd></button>
+      </div>
+      <div class="sidebar-foot">
+        <section id="demo-worker-card" class="worker-card" aria-label="Demo worker" hidden>
+          <div class="worker-heading"><span id="worker-dot" class="worker-dot" data-state="off"></span><span id="worker-title">Connecting</span></div>
+          <p id="worker-note">Waiting for the local service.</p>
+          <button type="button" class="worker-toggle" id="worker-toggle" hidden><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause demo</span></button>
+        </section>
+        <div class="machine"><span class="machine-avatar" aria-hidden="true">⌘</span><div><strong>My workspace</strong><span>Local Mac</span></div></div>
+      </div>
+    </aside>
+    <main class="workspace" id="workspace" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-leading">
+          <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <div class="crumb"><span>Workspace</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg><strong id="crumb-view">Decision inbox</strong></div>
+        </div>
+        <div class="top-actions">
+          <span id="connection" class="connection" data-state="loading"><span aria-hidden="true"></span><span id="connection-label">Connecting</span></span>
+          <button type="button" class="icon-button top-search" data-search aria-label="Search context" title="Search context (/)" ><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button type="button" class="button primary" data-new title="New task (N)"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>New task</span></button>
+        </div>
+      </header>
+      <div class="page-content">
+        <p id="demo-banner" class="demo-banner" hidden><strong>Sample workspace</strong><span>Example tasks are here to show how Task Swarmer works.</span></p>
+        <section id="view-inbox" class="view" aria-labelledby="inbox-title">
+          <div class="hero">
+            <div class="hero-text">
+              <p class="eyebrow"><span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i></span> ENGINEER CONTROL ROOM</p>
+              <h1 id="inbox-title">The decision desk<span>.</span></h1>
+              <p>The agent does the legwork. You make the calls.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true"><span class="art-label">PR–01<br>ON YOUR DESK</span><div class="art-orbit"></div><svg class="hero-bot" viewBox="0 0 68 52"><use href="#mascot"/></svg><span class="art-cross art-cross-one">+</span><span class="art-cross art-cross-two">+</span><span class="art-cross art-cross-three">+</span></div>
+          </div>
+          <section class="review-section" aria-labelledby="review-heading">
+            <div class="section-heading"><div><p class="eyebrow section-kicker">01 / HUMAN INPUT</p><h2 id="review-heading">Needs your attention</h2></div><span id="review-count" class="section-count">—</span></div>
+            <div id="review-list" class="review-list"><div class="empty-state"><p>Loading the review queue…</p></div></div>
+          </section>
+          <section class="flow-section" aria-labelledby="flow-heading">
+            <div class="section-heading"><div><p class="eyebrow section-kicker">02 / WORKFLOW</p><h2 id="flow-heading">Across the board</h2></div><a class="text-button" href="#board">Open board <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+            <div id="flow-list" class="flow-list"></div>
+          </section>
+        </section>
+        <section id="view-board" class="view" aria-labelledby="board-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow section-kicker">WORKSPACE / TASKS</p><h1 id="board-title">Task board<span>.</span></h1><p>See what is queued, in motion, and waiting for a decision. Drag a card to another column — every move asks you to confirm first.</p></div><div class="board-filters"><label class="filter-label">Priority <select id="priority-filter"><option value="all">All priorities</option><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select></label><button type="button" id="subtask-toggle" class="filter-toggle" aria-pressed="false">Hide subtasks</button><button type="button" id="done-toggle" class="filter-toggle" aria-pressed="false" hidden>Show done</button></div></div>
+          <div id="board-tag-filter" class="board-tag-filter" role="group" aria-label="Filter tasks by tag" hidden></div>
+          <p class="board-archive-link">Done for more than 30 days? <a class="text-button" href="#archive">Find it in Archive <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <div id="board-columns" class="board-columns"><div class="empty-state"><p>Loading the task board…</p></div></div>
+        </section>
+        <section id="view-office" class="view" aria-labelledby="office-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow section-kicker">WORKSPACE / SECONDARY VIEW</p><h1 id="office-title">Swarmer Office<span>.</span></h1><p>One open floor for active work: TODO at the huddle table, In progress at the desks, To review at your office door, and Blocked in the pantry. Done tasks leave the floor — approve them from the board or a task.</p></div><a class="text-button" href="#board">Back to board <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <div id="office-legend" class="office-legend" aria-label="Office areas"></div>
+          <div id="office-rooms" class="office-stage" aria-label="Swarmer Office floor"></div>
+          <p class="office-help">Drag a bot to another area to move its task — the board's rules apply, and moving a review back to TODO asks for a comment. Select a bot to open its task, or pick an area above to see its queue.</p>
+          <section class="office-queue" aria-labelledby="office-queue-heading"><div class="section-heading"><div><p class="eyebrow section-kicker">SELECTED AREA</p><h2 id="office-queue-heading">Your office door</h2></div><span id="office-queue-count" class="section-count"></span></div><div id="office-task-list" class="review-list"></div></section>
+        </section>
+        <section id="view-archive" class="view" aria-labelledby="archive-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow section-kicker">WORKSPACE / HISTORY</p><h1 id="archive-title">Archive<span>.</span></h1><p>Tasks move here after more than 30 days in Done. Open a task to read its history or reopen it in TODO.</p></div><a class="text-button" href="#board">Back to board <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <div class="section-heading"><h2>Completed tasks</h2><span id="archive-count" class="section-count">—</span></div>
+          <div id="archive-list" class="review-list"><div class="empty-state"><p>Loading the archive…</p></div></div>
+          <nav id="archive-pages" class="archive-pages" aria-label="Archive pages" hidden>
+            <button type="button" id="archive-prev" class="button secondary">Previous</button>
+            <span id="archive-page" aria-live="polite"></span>
+            <button type="button" id="archive-next" class="button secondary">Next</button>
+          </nav>
+        </section>
+        <section id="view-guide" class="view" aria-labelledby="guide-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow section-kicker">WORKSPACE / HOW IT WORKS</p><h1 id="guide-title">Guide<span>.</span></h1><p>You assign the work. The agent does it. Task Swarmer keeps a record of each handoff.</p></div></div>
+          <section class="guide-card guide-workflow" aria-labelledby="guide-workflow-heading">
+            <p class="eyebrow section-kicker">01 / WORKFLOW</p>
+            <h2 id="guide-workflow-heading">From brief to decision</h2>
+            <dl class="workflow-roles">
+              <div><dt><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg> You</dt><dd>Set the goal, answer questions, and decide when the work is done.</dd></div>
+              <div><dt><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg> Task Swarmer</dt><dd>Stores task context, checks claims, and shows what needs your attention.</dd></div>
+              <div><dt><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Agent</dt><dd>Reads and reports through the local API with the Task Swarmer skill. It works in its own session.</dd></div>
+            </dl>
+            <ol class="workflow-route" role="list" aria-label="Typical task handoffs">
+              <li class="workflow-stage status-todo">
+                <div class="workflow-stage-head"><span class="eyebrow">01 / YOU</span><span class="pill"><svg class="icon status-icon" aria-hidden="true"><use href="#i-todo"/></svg>TODO</span></div>
+                <h3>Add the task</h3>
+                <p>Add a task on the board or ask your agent to add it from chat. Tell the agent separately when to start.</p>
+                <svg class="icon workflow-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </li>
+              <li class="workflow-stage status-in-progress">
+                <div class="workflow-stage-head"><span class="eyebrow">02 / AGENT</span><span class="pill"><svg class="icon status-icon" aria-hidden="true"><use href="#i-progress"/></svg>In progress</span></div>
+                <h3>Claim and work</h3>
+                <p>The agent reads the brief. Before editing, it claims the task and reads any handoff comment. Task Swarmer allows one claim per task.</p>
+                <svg class="icon workflow-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </li>
+              <li class="workflow-stage status-to-review">
+                <div class="workflow-stage-head"><span class="eyebrow">03 / AGENT TO YOU</span><span class="pill"><svg class="icon status-icon" aria-hidden="true"><use href="#i-review"/></svg>To review</span></div>
+                <h3>Submit for review</h3>
+                <p>The agent reports what changed and which checks ran. It can add a handoff comment. Task Swarmer puts the task in your Decision inbox.</p>
+                <svg class="icon workflow-arrow workflow-arrow-down" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </li>
+            </ol>
+            <div class="workflow-decisions">
+              <div class="workflow-decision-head">
+                <div><p class="eyebrow section-kicker">04 / YOU</p><h3>Make the decision</h3></div>
+                <a class="text-button" href="#inbox">Open Decision inbox <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+              <ul class="workflow-outcomes" role="list">
+                <li class="status-done"><svg class="icon status-icon" aria-hidden="true"><use href="#i-done"/></svg><strong>Approve <span>→ Done</span></strong><p>Accept the result. Only you can mark the task Done.</p></li>
+                <li class="status-todo"><svg class="icon status-icon" aria-hidden="true"><use href="#i-todo"/></svg><strong>Send back <span>→ TODO</span></strong><p>Add feedback. The agent reads it the next time it claims the task.</p></li>
+                <li class="status-blocked"><svg class="icon status-icon" aria-hidden="true"><use href="#i-blocked"/></svg><strong>Block <span>→ Blocked</span></strong><p>Wait for a dependency. To resume, return the task to TODO and assign it again.</p></li>
+              </ul>
+            </div>
+            <p class="workflow-note"><strong>Board status is not live activity.</strong> An agent can release unfinished work to TODO. You can block work in progress, but blocking removes the claim without stopping the agent’s session.</p>
+          </section>
+          <div class="guide-stack">
+            <section class="guide-card" aria-labelledby="guide-connect"><p class="eyebrow section-kicker">02 / CONNECT</p><h2 id="guide-connect">Install the Task Swarmer skill</h2>
+              <p>Keep Task Swarmer running. No MCP server is needed. Run this command from the project directory where you use Claude Code. It copies the skill into your project and fills in the local API address. The skill loads only when a task needs it, so it uses no context on other turns.</p>
+              <pre><code id="skill-command">mkdir -p .claude/skills/task-swarmer &amp;&amp; sed 's#http://127\.0\.0\.1:8787#http://127.0.0.1:8787#g' "/path/to/task-swarmer/skills/task-swarmer/SKILL.md" &gt; .claude/skills/task-swarmer/SKILL.md</code></pre>
+              <button type="button" class="button secondary" data-copy="skill-command">Copy command</button>
+              <p>The API listens at <code id="api-base">http://127.0.0.1:8787</code>. Other local agents can call the same endpoints directly with <code>curl</code>. Run the copy command again if you change the port.</p>
+            </section>
+            <section class="guide-card" aria-labelledby="guide-api"><p class="eyebrow section-kicker">03 / API</p><h2 id="guide-api">What the agent can do</h2>
+              <dl class="guide-tools">
+                <div><dt><code>GET /api/work-state</code></dt><dd>Read the complete TODO and In progress lists, including task versions.</dd></div>
+                <div><dt><code>GET /api/tasks</code></dt><dd>List active-board task titles and statuses. Filter by <code>status</code> and <code>limit</code>.</dd></div>
+                <div><dt><code>GET /api/tasks/ID/context</code></dt><dd>Read a bounded context packet for one task. Add <code>?q=</code> to find related events in that task.</dd></div>
+                <div><dt><code>GET /api/search?q=</code></dt><dd>Search titles and task history, including archived tasks.</dd></div>
+                <div><dt><code>GET /api/office-map</code></dt><dd>Read the Swarmer Office layout.</dd></div>
+                <div><dt><code>POST /api/agent/tasks</code></dt><dd>Optional. Add an unclaimed task to TODO at your request. Include a first comment if you have handoff details.</dd></div>
+                <div><dt><code>POST /api/tasks/ID/state</code></dt><dd>Optional. Claim a TODO task (<code>working</code>), return your work to TODO (<code>idle</code>), or submit it for review (<code>review</code>). Release and review reports can save a handoff comment.</dd></div>
+                <div><dt><code>POST /api/tasks/ID/comment</code></dt><dd>Optional. Add a question or progress update to a task the agent holds. Comments appear in task history and do not change task status.</dd></div>
+                <div><dt><code>POST /api/tasks/ID/brief</code></dt><dd>Optional. After the intake check, rewrite the title and brief of the task you hold — only with its latest version.</dd></div>
+                <div><dt><code>POST /api/tasks</code></dt><dd>Optional. Split a task you hold into independent parts with <code>parent_id</code>. Only the agent that owns the parent claim can create its subtasks.</dd></div>
+              </dl>
+            </section>
+            <section class="guide-card" aria-labelledby="guide-report"><p class="eyebrow section-kicker">04 / REPORT WORK</p><h2 id="guide-report">Keep the board in sync</h2>
+              <p>Reports include a 32-character <code>claim_key</code> that identifies the agent holding the task. The API accepts agent reports from local processes only, and only you can approve work.</p>
+              <p>Handoff comments stay in task history. When an agent claims a task, it receives the comment saved with that TODO entry, if there is one.</p>
+              <p>Each report uses the current task version. If you edit the task before a report arrives, Task Swarmer rejects a report with the old version. The agent should read the current task and check whether the report still applies.</p>
+              <p>Edit <a class="text-button" href="#settings">agent hooks in Settings</a>. These prompts accompany matching API responses. For example, a prompt about review feedback arrives on the next claim, not when you move the card. Task Swarmer does not start or wake an agent.</p>
+              <p>The API listens only on this Mac. Your agent client may send responses to its model provider.</p>
+            </section>
+            <section class="guide-card" aria-labelledby="guide-create"><p class="eyebrow section-kicker">05 / ADD FROM CHAT</p><h2 id="guide-create">Turn a request into a task</h2>
+              <p>With the skill installed, paste this example into your agent chat, not your shell. The agent calls <code>POST /api/agent/tasks</code> and leaves the task unclaimed in TODO.</p>
+              <pre><code id="guide-create-prompt">Add a Task Swarmer task called “Improve the importer error message.” The result should tell users which row to fix. Add a handoff comment: “Start with the sample import file.” Give me the task reference. Do not start work yet.</code></pre>
+              <button type="button" class="button secondary" data-copy="guide-create-prompt">Copy task prompt</button>
+            </section>
+            <section class="guide-card" aria-labelledby="guide-claude-code"><p class="eyebrow section-kicker">06 / CLAUDE CODE</p><h2 id="guide-claude-code">Assign work from the terminal</h2>
+              <p>Replace the example task references with yours. Paste the prompt into Claude Code, not your shell. The installed skill tells the agent how to claim and report tasks. Task Swarmer does not start or schedule the agent. Use <code>/goal clear</code> to clear the goal. This does not release a board claim.</p>
+              <pre><code id="guide-goal">/goal Work on Task Swarmer tasks PR-___ and PR-___ only. Assign one lead subagent per task. The lead claims the task before edits and reads the brief and any handoff comment. If the task has independent parts, the lead creates subtasks with the Task Swarmer skill and assigns an extra subagent to each subtask. Do not assign the same files to multiple subagents for parallel edits. Only the lead updates the parent task on the board. The lead combines the results, runs the relevant checks, and reports review with a summary. Re-read the task to confirm To review. Never approve Done yourself. Stop early if a task is blocked, another agent holds a claim, you need my input, or 20 turns pass. Tell me what remains.</code></pre>
+              <button type="button" class="button secondary" data-copy="guide-goal">Copy goal prompt</button>
+            </section>
+          </div>
+        </section>
+        <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow section-kicker">WORKSPACE / SETTINGS</p><h1 id="settings-title">Settings<span>.</span></h1><p>Hook prompts appear in matching API responses. Edit a prompt to override its default from <code>config.yml</code>. Clear it and save to disable that hook.</p></div></div>
+          <div class="guide-stack">
+            <section class="guide-card" aria-labelledby="hooks-heading">
+              <p class="eyebrow section-kicker">AGENT HOOKS</p><h2 id="hooks-heading">Prompts by event</h2>
+              <p>Review feedback, unblock, and reopen prompts arrive the next time an agent claims the task. Hooks do not start agents. See the <a class="text-button" href="#guide">workflow in Guide</a>.</p>
+              <form id="hook-form" class="hook-form">
+                <div id="hook-list" class="hook-list"><p>Loading agent hooks…</p></div>
+                <p class="form-error" id="hook-error" role="alert" hidden></p>
+                <div class="action-buttons"><button type="button" class="button secondary" id="hook-reset">Reset all to defaults</button><button type="submit" class="button primary" id="hook-save">Save hooks</button></div>
+              </form>
+            </section>
+          </div>
+        </section>
+        <footer class="page-footer"><span>TASK SWARMER / LOCAL WORKBENCH</span><span><kbd>N</kbd> new task <kbd>/</kbd> search</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="task-dialog" class="task-dialog" aria-labelledby="task-dialog-title">
+    <div id="task-resize" class="task-resize" role="separator" aria-orientation="vertical" aria-label="Resize task panel" aria-controls="task-panel-content" tabindex="0" title="Drag to resize — arrow keys adjust, Home resets"></div>
+    <div id="task-panel-content" class="dialog-shell">
+      <header class="dialog-top"><div class="dialog-ref"><div class="eyebrow" id="task-dialog-ref">TASK DETAILS</div><button type="button" class="ref-copy" id="task-copy-link" aria-label="Copy task link" title="Copy task link" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div><button type="button" class="icon-button" data-close aria-label="Close task"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <div class="task-scroll">
+        <section id="intake-notice" class="intake-notice" role="status" aria-label="Next step for your agent" hidden>
+          <div class="intake-notice-text"><p class="eyebrow section-kicker">NEXT STEP WITH YOUR AGENT</p><p id="intake-notice-text"></p></div>
+          <button type="button" class="text-button" id="intake-dismiss">Dismiss</button>
+        </section>
+        <div id="task-detail" class="task-detail"><h2 id="task-dialog-title">Task details</h2></div>
+        <section id="task-notes" class="task-notes" aria-label="Local notes" hidden></section>
+        <section id="task-compose" class="task-compose" aria-labelledby="task-compose-title" hidden>
+          <h3 id="task-compose-title">Your response</h3>
+          <form id="task-action-form">
+            <label class="field"><span id="reply-label">Add a comment or decision</span><textarea id="task-reply" rows="3" placeholder="Share feedback, a decision, or a blocker…" maxlength="4000" aria-describedby="task-reply-hint"></textarea></label>
+            <p class="field-hint" id="task-reply-hint"><kbd>Cmd+Enter</kbd> posts a comment without changing status.</p>
+            <p class="form-error" id="task-action-error" role="alert" hidden></p>
+            <div id="task-action-buttons" class="action-buttons"></div>
+          </form>
+        </section>
+        <section id="task-history" class="task-history" aria-label="Task activity"></section>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="new-dialog" class="modal" aria-labelledby="new-title">
+    <div class="dialog-shell">
+      <header class="dialog-top"><div class="eyebrow">QUEUE / NEW</div><button type="button" class="icon-button" data-close aria-label="Close form"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <form id="new-form" class="modal-content">
+        <h2 id="new-title">New task</h2>
+        <p id="new-parent">Give the agent a clear goal and a way to know it is done.</p>
+        <label class="field">Title <input name="title" required maxlength="120" autofocus placeholder="What should the agent work on?"></label>
+        <label class="field">Description <textarea name="description" rows="5" maxlength="4000" placeholder="Goal, constraints, and acceptance criteria…"></textarea></label>
+        <label class="field">Priority <select name="priority"><option value="high">High</option><option value="normal" selected>Normal</option><option value="low">Low</option></select></label>
+        <label class="field">Tags <input name="tags" maxlength="160" placeholder="e.g. sfdc, cdp" autocomplete="off" spellcheck="false"><span class="field-hint">Optional, comma-separated. Lowercase letters, digits, and dashes.</span></label>
+        <details class="link-group">
+          <summary>Linked context (optional)</summary>
+          <label class="field">Jira link <input name="jira_url" type="url" maxlength="500" pattern="https://.*" placeholder="https://your-company.atlassian.net/browse/TEAM-123"></label>
+          <label class="field">Merge request link <input name="mr_url" type="url" maxlength="500" pattern="https://.*" placeholder="https://gitlab.com/group/project/-/merge_requests/12"></label>
+          <label class="field">Confluence link <input name="confluence_url" type="url" maxlength="500" pattern="https://.*" placeholder="https://your-company.atlassian.net/wiki/spaces/TEAM/pages/123"></label>
+          <p class="field-hint">HTTPS links only. Task Swarmer stores and opens them; it never fetches their content.</p>
+        </details>
+        <p class="form-error" id="new-error" role="alert" hidden></p>
+        <div class="action-buttons"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button primary">Add to TODO <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="link-dialog" class="modal" aria-labelledby="link-title">
+    <div class="dialog-shell">
+      <header class="dialog-top"><div class="eyebrow">CONTEXT / LINK</div><button type="button" class="icon-button" data-close aria-label="Close link"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <form id="link-form" class="modal-content">
+        <h2 id="link-title">Add linked context</h2>
+        <p>Attach the Jira ticket, merge request, or Confluence page that gives this task context. HTTPS links only — Task Swarmer stores and opens them; it never fetches their content.</p>
+        <label class="field">Link type <select name="kind"><option value="jira">Jira</option><option value="mr">Merge request</option><option value="confluence">Confluence</option></select></label>
+        <label class="field">HTTPS link <input name="url" type="url" maxlength="500" pattern="https://.*" placeholder="https://…"></label>
+        <p class="form-error" id="link-error" role="alert" hidden></p>
+        <div class="action-buttons"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button primary">Add link <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="move-dialog" class="modal" aria-labelledby="move-title">
+    <div class="dialog-shell">
+      <header class="dialog-top"><div class="eyebrow">BOARD / MOVE</div><button type="button" class="icon-button" data-close aria-label="Close move"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <form id="move-form" class="modal-content">
+        <h2 id="move-title">Confirm move</h2>
+        <p id="move-info" class="move-info"></p>
+        <label class="field"><span id="move-comment-label">Add a comment (optional)</span><textarea id="move-comment" rows="3" maxlength="4000" placeholder="Context for the record…"></textarea></label>
+        <p class="field-hint" id="move-hint" hidden>Enter sends · Shift+Enter adds a line</p>
+        <p class="form-error" id="move-error" role="alert" hidden></p>
+        <div class="action-buttons"><button type="button" class="button secondary" data-close>Cancel</button><button type="submit" class="button primary" id="move-submit">Move</button></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="search-dialog" class="modal search-modal" aria-labelledby="search-title">
+    <div class="dialog-shell">
+      <header class="dialog-top"><div class="eyebrow">CONTEXT / SEARCH</div><button type="button" class="icon-button" data-close aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+      <div class="modal-content">
+        <h2 id="search-title">Search context</h2>
+        <label class="field" for="search-query">Find a title, note, or decision<input id="search-query" type="search" maxlength="180" placeholder="e.g. acceptance criteria" autocomplete="off" autofocus></label>
+        <div id="search-results" class="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <datalist id="tag-suggestions"></datalist>
+</body>
+</html>

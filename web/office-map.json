@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "view_box": [0, 0, 1200, 760],
+  "zones": {
+    "todo": {"label": "Huddle room", "x": 30, "y": 30, "w": 350, "h": 410},
+    "in_progress": {"label": "Open office", "x": 400, "y": 30, "w": 770, "h": 700},
+    "to_review": {"label": "Review queue", "x": 852, "y": 230, "w": 300, "h": 250},
+    "blocked": {"label": "Pantry & lounge", "x": 30, "y": 450, "w": 350, "h": 280}
+  },
+  "owner_office": {"label": "Your office", "x": 848, "y": 32, "w": 320, "h": 190},
+  "hit_test_order": ["to_review", "todo", "blocked", "in_progress"],
+  "off_floor_statuses": ["done"]
+}

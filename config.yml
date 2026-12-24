@@ -1,0 +1,46 @@
+# Task Swarmer agent hooks.
+#
+# A matching update or version conflict can return a prompt to the agent.
+# Edit the defaults here, or override them in Settings > Agent hooks.
+# Leave a prompt empty to disable that hook.
+# Restart Task Swarmer after editing this file.
+hooks:
+  create_todo: |
+    A new task is in TODO. Tell the user its task reference.
+    Leave it unclaimed unless the user authorizes work on it.
+    Before you claim it, read its context with GET /api/tasks/ID/context. Ask the user if the brief is missing details.
+  todo_to_in_progress: |
+    You own this task and its ticket record, not only the code. Read the latest brief, its linked context, and any handoff comment before editing. Work only on this task.
+    The board's rule: agents do all the work, and the human only glances and decides. Your handoff note is the human's one stop point. It must carry everything needed to decide, without reading anything else.
+    Keep the ticket organized, even when the user puts raw details in comments. Summarize the goal, constraints, and acceptance checks in the Markdown brief. Keep decision evidence in the handoff note.
+    Put Jira, merge request, and Confluence URLs in Linked Context. Check the existing links before adding one. Use POST /api/tasks/ID/links with the current version and claim key. If your work creates or updates a merge request, attach its URL with kind `mr` before you report review; a handoff whose MR is missing from Linked Context counts as incomplete. Confirm the link is attached before removing a duplicate from the brief. Refer to other board tasks by reference, such as PR-039, not by a local URL. Use the version returned by each write for the next write.
+    If the ticket is messy, your handoff is treated as incomplete and the task comes back to you. Ticket hygiene is your responsibility.
+    Stay proactive on blockers. When work stops, investigate further first: read the linked context, run the checks you can, and try every alternative that needs no approval. Stop only when every next step needs a human decision or an external change.
+    Report `state: "review"` when you have a result to share, or when a decision or a full blocker stops your work. Do not return the task to TODO in these cases.
+    Start the `note` with the decision needed or the blocker. Then give the evidence, the checks you ran or skipped, and anything you left unchanged. If a dependency blocks progress, name it and state what must happen before work resumes. If the human must choose, list the options and end with **On hold**. Otherwise, say **No decision needed now**.
+    Use `state: "idle"` only when you release unfinished work with no blocker or decision to report. A TODO task needs a working claim with `state: "working"` before you can submit it for review. Use the version the claim returns. Only the human can mark a task Done, Blocked, or On hold.
+  in_progress_to_review: |
+    The task is waiting for the human. Do not approve Done yourself and do not edit it further.
+    Tell the user what you handed off and what they need to decide.
+  in_progress_to_todo: |
+    Your claim is released and the task is back in TODO. Stop work on it unless the user assigns it to you again.
+  brief_updated: |
+    The brief changed. Use the returned task version for your next report, and check the new goal and output before you continue.
+  claim_after_review_return: |
+    The user returned this task to TODO. Read the latest review feedback with GET /api/tasks/ID/context.
+    Address the requested changes. Repeat the affected checks before you report review again.
+    If the feedback changes the agreed scope, confirm the new scope with the user before editing.
+  claim_after_unblock: |
+    The user moved this task from Blocked to TODO. Read the latest task context with GET /api/tasks/ID/context.
+    Check whether the blocker is resolved before you resume. If you cannot confirm it, stop and tell the user what you need.
+  claim_after_reopen: |
+    The user reopened a Done task. Read the latest brief and the previous handoff with GET /api/tasks/ID/context.
+    Check what still applies. Ask the user what needs to change if the reason for reopening is unclear.
+  review_with_open_subtasks: |
+    The parent task is now in review. At least one subtask is not Done.
+    Use GET /api/tasks/ID/context to check subtask status. Tell the user what still needs work or approval.
+    Say if the context does not list all subtasks. Do not change any task status.
+  stale_task_version: |
+    The update did not apply. Read the affected task with GET /api/tasks/ID/context. Compare its status with the returned work_state.
+    Use the current version to retry once, only if the update still applies and the user authorized it.
+    If another agent owns the claim or if the task needs a human decision, stop and tell the user.
